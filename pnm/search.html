@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>PNM lookup (demo sandbox)</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;color:#1b2430;background:#eef1f5}
+.demo{background:#fde68a;color:#3f2d00;text-align:center;font-size:13px;font-weight:600;padding:7px 12px;letter-spacing:.01em}
+header{background:#1d3557;color:#fff;padding:10px 28px;display:flex;align-items:baseline;gap:14px}
+header .mark{font-size:20px;font-weight:700;letter-spacing:.02em}header .sub{font-size:13px;opacity:.85}
+header .who{margin-left:auto;font-size:13px;opacity:.9}header a{color:#fff}
+main{max-width:1080px;margin:18px auto;padding:0 20px}
+.card{background:#fff;border:1px solid #d5dbe3;border-radius:6px;padding:16px 22px;margin-bottom:14px}
+h1{font-size:21px;margin:0 0 6px}h2{font-size:17px;margin:0 0 12px}p.lead{margin:0 0 6px;color:#4b5563;font-size:14px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+input[type=text],input[type=password]{width:100%;padding:10px 11px;border:1px solid #9aa5b4;border-radius:4px;font:inherit}
+input:focus{outline:3px solid #a8c3e8;border-color:#1d3557}
+button{margin-top:16px;background:#1d3557;color:#fff;border:0;border-radius:4px;padding:10px 20px;font:inherit;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.12)}
+.login{max-width:420px;margin:40px auto}
+.err{display:none;margin-top:14px;padding:10px 12px;background:#fde8e8;border:1px solid #f0b4b4;border-radius:4px;color:#8a1c1c;font-size:14px}
+.row{display:flex;gap:10px;align-items:flex-end}.row .grow{flex:1}.row button{margin-top:0;height:41px}
+.count{font-weight:700;margin:2px 0 10px;font-size:16px}
+.none{padding:14px 16px;background:#f3f4f6;border:1px dashed #9aa5b4;border-radius:4px;font-weight:600}
+.rec{border:1px solid #c7cfd9;border-left:5px solid #1d3557;border-radius:5px;padding:10px 16px 12px;margin-bottom:10px;background:#fff}
+.rec h3{margin:0 0 8px;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.f{display:flex;gap:10px;padding:3px 0;font-size:14px;border-bottom:1px solid #eef1f4}.f .k{flex:0 0 150px;color:#56606e}.f .v{flex:1}.tag{display:inline-block;padding:1px 9px;border-radius:10px;font-size:13px;font-weight:700}
+.tag.yes{background:#d9f2e3;color:#0e5a2f}.tag.no{background:#e7eaee;color:#3b4553}.tag.off{background:#fde8e8;color:#8a1c1c}
+footer{max-width:1080px;margin:10px auto 40px;padding:0 20px;color:#6b7280;font-size:12.5px}
+</style></head>
+<body><div class="demo">DEMO SANDBOX &middot; Fictional people and data for a workflow demonstration &middot; Not a State of Ohio or health plan website</div>
+<header><span class="mark">PNM</span><span class="sub">Provider Network Management &middot; demo sandbox</span>
+<span class="who"><span id="who"></span> &middot; <a href="index.html" id="out">Sign out</a></span></header>
+<main><div class="card"><h1>Member eligibility lookup</h1><p class="lead">Shows Medicaid eligibility, coverage, managed care plan and the provider on file for each matching member.</p>
+<form id="sf" autocomplete="off"><div class="row"><div class="grow">
+<label for="q">Search by first and last name, or by ID number</label>
+<input id="q" name="q" type="text" placeholder="For example: Jane Doe" autocomplete="off"></div>
+<button type="submit" id="search">Search</button></div></form></div>
+<div id="results"></div></main>
+<footer>Demo sandbox built for a StackAI workflow demonstration. All names, ID numbers, phone numbers, providers and health plans on this site are fictional. It is not connected to any State of Ohio system and is not affiliated with the Ohio Department of Medicaid or any health plan.</footer>
+<script>
+var KEY="pnm_demo_user",DATA=[{"first": "Mary", "mi": "E", "last": "Thompson", "dob": "03/14/1948", "id": "910422176603", "phone": "(555) 201-0142", "county": "Franklin", "status": "Active", "coverage": "Medicare Parts A and B + Ohio Medicaid (fee-for-service)", "plan": "None (fee-for-service, not in managed care)", "mycare": "Not enrolled", "pcp": "Dr. Alan Whitfield, MD", "practice": "Scioto Family Medicine", "pcp_phone": "(555) 440-0118", "npi": "1093817465", "redetermination": "06/30/2027", "ids": "910422176603"}, {"first": "Robert", "mi": "J", "last": "Thompson", "dob": "11/02/1944", "id": "910388450217", "phone": "(555) 201-0126", "county": "Franklin", "status": "Active", "coverage": "Medicare Parts A and B + Ohio Medicaid (dual eligible)", "plan": "Three Rivers Health Plan (MyCare Ohio)", "mycare": "Enrolled", "pcp": "Dr. Helen Cho, DO", "practice": "Northside Internal Medicine", "pcp_phone": "(555) 440-0131", "npi": "1740026938", "redetermination": "02/28/2027", "ids": "910388450217"}, {"first": "John", "mi": "A", "last": "Ramirez", "dob": "09/22/1951", "id": "910517730984", "phone": "(555) 201-0197", "county": "Franklin", "status": "Active", "coverage": "Medicare Parts A and B + Ohio Medicaid (dual eligible)", "plan": "Heartland Community Health Plan (MyCare Ohio)", "mycare": "Enrolled", "pcp": "Dr. Priya Shah, MD", "practice": "Eastside Senior Health", "pcp_phone": "(555) 440-0152", "npi": "1558204471", "redetermination": "09/30/2027", "ids": "910517730984"}, {"first": "Dorothy", "mi": "M", "last": "Williams", "dob": "06/08/1939", "id": "910260914472", "phone": "(555) 201-0163", "county": "Franklin", "status": "Active", "coverage": "Medicare Parts A and B + Ohio Medicaid (dual eligible)", "plan": "Three Rivers Health Plan (MyCare Ohio)", "mycare": "Enrolled", "pcp": "Dr. Samuel Okafor, MD", "practice": "Westgate Geriatrics", "pcp_phone": "(555) 440-0174", "npi": "1326690158", "redetermination": "04/30/2027", "ids": "910260914472"}, {"first": "Dorothy", "mi": "A", "last": "Williams", "dob": "01/27/1952", "id": "910603385561", "phone": "(555) 201-0171", "county": "Delaware", "status": "Active", "coverage": "Ohio Medicaid, Aged, Blind or Disabled (fee-for-service)", "plan": "None (fee-for-service, not in managed care)", "mycare": "Not enrolled", "pcp": "Dr. Laura Benning, MD", "practice": "Olentangy Primary Care", "pcp_phone": "(555) 440-0189", "npi": "1487755023", "redetermination": "11/30/2027", "ids": "910603385561"}, {"first": "Linh", "mi": "T", "last": "Nguyen", "dob": "04/19/1946", "id": "910471129036", "phone": "(555) 201-0115", "county": "Franklin", "status": "Active", "coverage": "Medicare Parts A and B + Ohio Medicaid (dual eligible)", "plan": "Heartland Community Health Plan (MyCare Ohio)", "mycare": "Enrolled", "pcp": "Dr. Priya Shah, MD", "practice": "Eastside Senior Health", "pcp_phone": "(555) 440-0152", "npi": "1558204471", "redetermination": "01/31/2027", "ids": "910471129036"}, {"first": "Stanley", "mi": "P", "last": "Kowalski", "dob": "12/05/1941", "id": "910195562208", "phone": "(555) 201-0108", "county": "Licking", "status": "Inactive (closed 08/31/2026)", "coverage": "Medicare Parts A and B only", "plan": "None", "mycare": "Not enrolled", "pcp": "Dr. Alan Whitfield, MD", "practice": "Scioto Family Medicine", "pcp_phone": "(555) 440-0118", "npi": "1093817465", "redetermination": "Not scheduled", "ids": "910195562208"}, {"first": "Evelyn", "mi": "R", "last": "Baker", "dob": "08/30/1950", "id": "910734401895", "phone": "(555) 201-0134", "county": "Madison", "status": "Active", "coverage": "Ohio Medicaid, Aged, Blind or Disabled (fee-for-service)", "plan": "None (fee-for-service, not in managed care)", "mycare": "Not enrolled", "pcp": "Dr. Laura Benning, MD", "practice": "Olentangy Primary Care", "pcp_phone": "(555) 440-0189", "npi": "1487755023", "redetermination": "03/31/2027", "ids": "910734401895"}];
+var who=sessionStorage.getItem(KEY);if(!who){location.replace('index.html');}
+document.getElementById('who').textContent='Signed in as '+who;
+document.getElementById('out').addEventListener('click',function(e){e.preventDefault();sessionStorage.removeItem(KEY);location.href='index.html';});
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function cell(k,v){return '<div class="f"><span class="k">'+esc(k)+'</span><span class="v">'+v+'</span></div>';}
+function row(k,v){return cell(k,v);}
+function render(m){var on=m.mycare==='Enrolled';var act=m.status==='Active';
+return '<div class="rec"><h3>'+esc(m.last+', '+m.first+' '+m.mi)+'</h3><div class="grid">'+
+row('Date of birth',esc(m.dob))+row('Medicaid ID',esc(m.id))+row('Phone on file',esc(m.phone))+row('County',esc(m.county))+
+row('Eligibility status','<span class="tag '+(act?'yes':'off')+'">'+esc(m.status)+'</span>')+
+row('Coverage',esc(m.coverage))+row('Managed care plan',esc(m.plan))+
+row('MyCare Ohio','<span class="tag '+(on?'yes':'no')+'">'+esc(m.mycare)+'</span>')+
+row('Primary care provider',esc(m.pcp)+', '+esc(m.practice))+row('Provider phone',esc(m.pcp_phone))+row('Provider NPI',esc(m.npi))+
+row('Next redetermination',esc(m.redetermination))+'</div></div>';}
+function run(){var q=document.getElementById('q').value.trim();var box=document.getElementById('results');
+if(!q){box.innerHTML='<div class="none">Type a name or ID number, then press Search.</div>';return;}
+var toks=q.toLowerCase().replace(/[.,]/g,' ').split(/\s+/).filter(Boolean);
+var hits=DATA.filter(function(m){var hay=(m.first+' '+m.mi+' '+m.last+' '+m.ids).toLowerCase().split(/\s+/);
+return toks.every(function(t){return hay.some(function(h){return h===t||(t.length>2&&h.indexOf(t)===0);});});});
+if(!hits.length){box.innerHTML='<div class="count">0 member record(s) found for "'+esc(q)+'"</div><div class="none">No member record matches this search. Check the spelling, or search by Medicaid ID.</div>';return;}
+box.innerHTML='<div class="count">'+hits.length+' member record(s) found for "'+esc(q)+'"</div>'+hits.map(render).join('');}
+document.getElementById('sf').addEventListener('submit',function(e){e.preventDefault();run();});
+</script></body></html>

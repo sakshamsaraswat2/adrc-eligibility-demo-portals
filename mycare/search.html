@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>MyCare Ohio lookup (demo sandbox)</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;color:#1b2430;background:#eef5f3}
+.demo{background:#fde68a;color:#3f2d00;text-align:center;font-size:13px;font-weight:600;padding:7px 12px;letter-spacing:.01em}
+header{background:#0f6b5c;color:#fff;padding:10px 28px;display:flex;align-items:baseline;gap:14px}
+header .mark{font-size:20px;font-weight:700;letter-spacing:.02em}header .sub{font-size:13px;opacity:.85}
+header .who{margin-left:auto;font-size:13px;opacity:.9}header a{color:#fff}
+main{max-width:1080px;margin:18px auto;padding:0 20px}
+.card{background:#fff;border:1px solid #d5dbe3;border-radius:6px;padding:16px 22px;margin-bottom:14px}
+h1{font-size:21px;margin:0 0 6px}h2{font-size:17px;margin:0 0 12px}p.lead{margin:0 0 6px;color:#4b5563;font-size:14px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+input[type=text],input[type=password]{width:100%;padding:10px 11px;border:1px solid #9aa5b4;border-radius:4px;font:inherit}
+input:focus{outline:3px solid #9fd8cc;border-color:#0f6b5c}
+button{margin-top:16px;background:#0f6b5c;color:#fff;border:0;border-radius:4px;padding:10px 20px;font:inherit;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.12)}
+.login{max-width:420px;margin:40px auto}
+.err{display:none;margin-top:14px;padding:10px 12px;background:#fde8e8;border:1px solid #f0b4b4;border-radius:4px;color:#8a1c1c;font-size:14px}
+.row{display:flex;gap:10px;align-items:flex-end}.row .grow{flex:1}.row button{margin-top:0;height:41px}
+.count{font-weight:700;margin:2px 0 10px;font-size:16px}
+.none{padding:14px 16px;background:#f3f4f6;border:1px dashed #9aa5b4;border-radius:4px;font-weight:600}
+.rec{border:1px solid #c7cfd9;border-left:5px solid #0f6b5c;border-radius:5px;padding:10px 16px 12px;margin-bottom:10px;background:#fff}
+.rec h3{margin:0 0 8px;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.f{display:flex;gap:10px;padding:3px 0;font-size:14px;border-bottom:1px solid #eef1f4}.f .k{flex:0 0 150px;color:#56606e}.f .v{flex:1}.tag{display:inline-block;padding:1px 9px;border-radius:10px;font-size:13px;font-weight:700}
+.tag.yes{background:#d9f2e3;color:#0e5a2f}.tag.no{background:#e7eaee;color:#3b4553}.tag.off{background:#fde8e8;color:#8a1c1c}
+footer{max-width:1080px;margin:10px auto 40px;padding:0 20px;color:#6b7280;font-size:12.5px}
+</style></head>
+<body><div class="demo">DEMO SANDBOX &middot; Fictional people and data for a workflow demonstration &middot; Not a State of Ohio or health plan website</div>
+<header><span class="mark">MyCare Ohio</span><span class="sub">Enrollment and care manager lookup &middot; demo sandbox</span>
+<span class="who"><span id="who"></span> &middot; <a href="index.html" id="out">Sign out</a></span></header>
+<main><div class="card"><h1>Enrollment lookup</h1><p class="lead">Shows MyCare Ohio enrollment, the member's plan and the assigned care manager. People who are not enrolled in MyCare Ohio do not appear here.</p>
+<form id="sf" autocomplete="off"><div class="row"><div class="grow">
+<label for="q">Search by first and last name, or by ID number</label>
+<input id="q" name="q" type="text" placeholder="For example: Jane Doe" autocomplete="off"></div>
+<button type="submit" id="search">Search</button></div></form></div>
+<div id="results"></div></main>
+<footer>Demo sandbox built for a StackAI workflow demonstration. All names, ID numbers, phone numbers, providers and health plans on this site are fictional. It is not connected to any State of Ohio system and is not affiliated with the Ohio Department of Medicaid or any health plan.</footer>
+<script>
+var KEY="mycare_demo_user",DATA=[{"first": "Robert", "mi": "J", "last": "Thompson", "dob": "11/02/1944", "medicaid": "910388450217", "member_id": "TRH-2209416", "status": "Active", "since": "01/01/2024", "plan": "Three Rivers Health Plan", "waiver": "MyCare Ohio Waiver: not enrolled", "cm": "Marcus Feld, LSW", "cm_phone": "(555) 318-0142", "cm_email": "marcus.feld@threerivershp.example", "benefits": "Care management, dental, vision, home-delivered meals after a hospital stay", "reviewed": "09/18/2026", "ids": "TRH-2209416 910388450217"}, {"first": "John", "mi": "A", "last": "Ramirez", "dob": "09/22/1951", "medicaid": "910517730984", "member_id": "HCH-4471902", "status": "Active", "since": "07/01/2024", "plan": "Heartland Community Health Plan", "waiver": "MyCare Ohio Waiver: enrolled (home and community-based services)", "cm": "Angela Brooks, RN", "cm_phone": "(555) 318-0177", "cm_email": "angela.brooks@heartlandchp.example", "benefits": "Care management, non-emergency medical transportation (30 one-way trips per year, wheelchair and lift vans), home-delivered meals, personal care", "reviewed": "10/06/2026", "ids": "HCH-4471902 910517730984"}, {"first": "Dorothy", "mi": "M", "last": "Williams", "dob": "06/08/1939", "medicaid": "910260914472", "member_id": "TRH-1187350", "status": "Active", "since": "03/01/2023", "plan": "Three Rivers Health Plan", "waiver": "MyCare Ohio Waiver: enrolled (home and community-based services)", "cm": "Marcus Feld, LSW", "cm_phone": "(555) 318-0142", "cm_email": "marcus.feld@threerivershp.example", "benefits": "Care management, personal care aide, home modification, emergency response system", "reviewed": "11/12/2026", "ids": "TRH-1187350 910260914472"}, {"first": "Linh", "mi": "T", "last": "Nguyen", "dob": "04/19/1946", "medicaid": "910471129036", "member_id": "HCH-4460158", "status": "Active", "since": "07/01/2024", "plan": "Heartland Community Health Plan", "waiver": "MyCare Ohio Waiver: not enrolled", "cm": "Angela Brooks, RN", "cm_phone": "(555) 318-0177", "cm_email": "angela.brooks@heartlandchp.example", "benefits": "Care management, non-emergency medical transportation, dental, vision", "reviewed": "08/27/2026", "ids": "HCH-4460158 910471129036"}];
+var who=sessionStorage.getItem(KEY);if(!who){location.replace('index.html');}
+document.getElementById('who').textContent='Signed in as '+who;
+document.getElementById('out').addEventListener('click',function(e){e.preventDefault();sessionStorage.removeItem(KEY);location.href='index.html';});
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function cell(k,v){return '<div class="f"><span class="k">'+esc(k)+'</span><span class="v">'+v+'</span></div>';}
+function row(k,v){return cell(k,v);}
+function render(m){var act=m.status==='Active';
+return '<div class="rec"><h3>'+esc(m.last+', '+m.first+' '+m.mi)+'</h3><div class="grid">'+
+row('Date of birth',esc(m.dob))+row('MyCare member ID',esc(m.member_id))+row('Medicaid ID',esc(m.medicaid))+
+row('Enrollment status','<span class="tag '+(act?'yes':'off')+'">'+esc(m.status)+'</span> since '+esc(m.since))+
+row('MyCare Ohio plan',esc(m.plan))+row('Waiver',esc(m.waiver))+
+row('Care manager',esc(m.cm))+row('Care manager phone',esc(m.cm_phone))+row('Care manager email',esc(m.cm_email))+
+row('Plan benefits',esc(m.benefits))+row('Care plan last reviewed',esc(m.reviewed))+'</div></div>';}
+function run(){var q=document.getElementById('q').value.trim();var box=document.getElementById('results');
+if(!q){box.innerHTML='<div class="none">Type a name or ID number, then press Search.</div>';return;}
+var toks=q.toLowerCase().replace(/[.,]/g,' ').split(/\s+/).filter(Boolean);
+var hits=DATA.filter(function(m){var hay=(m.first+' '+m.mi+' '+m.last+' '+m.ids).toLowerCase().split(/\s+/);
+return toks.every(function(t){return hay.some(function(h){return h===t||(t.length>2&&h.indexOf(t)===0);});});});
+if(!hits.length){box.innerHTML='<div class="count">0 MyCare Ohio enrollment record(s) found for "'+esc(q)+'"</div><div class="none">No MyCare Ohio enrollment record matches this search. This person is not enrolled in MyCare Ohio under this name.</div>';return;}
+box.innerHTML='<div class="count">'+hits.length+' MyCare Ohio enrollment record(s) found for "'+esc(q)+'"</div>'+hits.map(render).join('');}
+document.getElementById('sf').addEventListener('submit',function(e){e.preventDefault();run();});
+</script></body></html>
